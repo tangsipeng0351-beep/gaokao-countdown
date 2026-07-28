@@ -1,0 +1,19 @@
+{
+  "name": "gaokao-countdown",
+  "version": "1.0.0",
+  "description": "高考倒计时桌面应用 — 根据地区和年份计算高考剩余天数",
+  "main": "index.html",
+  "scripts": {
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0"
+  },
+  "author": "",
+  "license": "MIT"
+}

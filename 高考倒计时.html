@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高考倒计时</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#e63946;--primary-dark:#c1121f;--bg:#f8f9fa;--card-bg:#ffffff;--text:#2b2d42;--text-secondary:#6c757d;--border:#dee2e6;--shadow:0 2px 12px rgba(0,0,0,0.08);--shadow-hover:0 4px 20px rgba(0,0,0,0.12);--radius:12px;--radius-sm:8px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;background:linear-gradient(135deg,#fdf2f2 0%,#f0f4ff 50%,#f8f9fa 100%);color:var(--text);min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:20px;-webkit-font-smoothing:antialiased}
+.container{width:100%;max-width:480px;padding:32px 24px}
+.header{text-align:center;margin-bottom:28px}
+.title{font-size:28px;font-weight:700;color:var(--primary);margin-bottom:8px;letter-spacing:1px}
+.subtitle{font-size:14px;color:var(--text-secondary);line-height:1.5}
+.selector-area{display:flex;gap:12px;margin-bottom:24px}
+.selector-group{flex:1;display:flex;flex-direction:column;gap:6px}
+.selector-label{font-size:13px;font-weight:600;color:var(--text)}
+.selector{appearance:none;-webkit-appearance:none;width:100%;padding:10px 32px 10px 12px;font-size:14px;font-family:inherit;color:var(--text);background-color:var(--card-bg);border:1.5px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;transition:border-color 0.2s,box-shadow 0.2s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236c757d' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.selector:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(230,57,70,0.12)}
+.selector:hover{border-color:#adb5bd}
+.countdown-area{background:var(--card-bg);border-radius:var(--radius);padding:36px 24px;text-align:center;box-shadow:var(--shadow);min-height:180px;display:flex;align-items:center;justify-content:center;transition:box-shadow 0.3s}
+.countdown-area:hover{box-shadow:var(--shadow-hover)}
+.countdown-placeholder{color:var(--text-secondary)}
+.placeholder-icon{font-size:48px;margin-bottom:12px}
+.countdown-placeholder p{font-size:14px}
+.countdown-result{display:flex;flex-direction:column;align-items:center}
+.days-number{font-size:80px;font-weight:800;color:var(--primary);line-height:1;letter-spacing:-2px}
+.days-number.soon{color:#e63946;animation:pulse 2s ease-in-out infinite}
+.days-number.passed{color:#6c757d;font-size:48px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.days-label{font-size:18px;color:var(--text-secondary);margin-top:8px;margin-bottom:16px}
+.exam-info{font-size:13px;color:var(--text-secondary);background:#f8f9fa;padding:8px 16px;border-radius:20px}
+.detail-area{margin-top:16px;background:var(--card-bg);border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow)}
+.detail-title{font-size:16px;font-weight:600;margin-bottom:12px;color:var(--text)}
+.detail-card{display:flex;flex-direction:column;gap:8px}
+.detail-row{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#f8f9fa;border-radius:var(--radius-sm);font-size:13px}
+.detail-row .label{color:var(--text-secondary);font-weight:500}
+.detail-row .value{color:var(--text);font-weight:600}
+.detail-row .value.highlight{color:var(--primary)}
+.exam-schedule{margin-top:12px}
+.exam-schedule h3{font-size:14px;font-weight:600;margin-bottom:8px;color:var(--text)}
+.schedule-table{width:100%;border-collapse:collapse;font-size:12px}
+.schedule-table th,.schedule-table td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--border)}
+.schedule-table th{color:var(--text-secondary);font-weight:600;font-size:11px;text-transform:uppercase}
+.schedule-table td{color:var(--text)}
+.schedule-table .date-col{white-space:nowrap;width:90px}
+.footer{text-align:center;margin-top:24px;font-size:11px;color:#adb5bd;line-height:1.6}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="header">
+<h1 class="title">🎓 高考倒计时</h1>
+<p class="subtitle">选择你的高考地区和年份，查看距离高考还有多少天</p>
+</header>
+<div class="selector-area">
+<div class="selector-group">
+<label for="province" class="selector-label">📍 高考地区</label>
+<select id="province" class="selector"><option value="">-- 请选择省份 --</option></select>
+</div>
+<div class="selector-group">
+<label for="year" class="selector-label">📅 高考年份</label>
+<select id="year" class="selector"><option value="">-- 请选择年份 --</option></select>
+</div>
+</div>
+<div class="countdown-area" id="countdownArea">
+<div class="countdown-placeholder" id="placeholder">
+<div class="placeholder-icon">⏳</div><p>请选择地区和年份查看倒计时</p>
+</div>
+<div class="countdown-result hidden" id="result">
+<div class="days-number" id="daysNumber">--</div>
+<div class="days-label" id="daysLabel">天</div>
+<div class="exam-info" id="examInfo"></div>
+</div>
+</div>
+<div class="detail-area hidden" id="detailArea">
+<h2 class="detail-title">📋 考试安排</h2>
+<div class="detail-card" id="detailCard"></div>
+</div>
+<footer class="footer"><p>高考日期数据来源于教育部统一安排，具体以当地教育考试院公告为准</p></footer>
+</div>
+<script>
+var P=[{name:"北京",mode:"3+3",startDate:{month:6,day:7},endDate:{month:6,day:10},days:4,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["外语（含听力）"]},{date:"6月9日",subjects:["物理","思想政治","化学"]},{date:"6月10日",subjects:["历史","生物","地理"]}]},{name:"天津",mode:"3+3",startDate:{month:6,day:7},endDate:{month:6,day:10},days:4,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["外语（含听力）"]},{date:"6月9日",subjects:["物理","思想政治","化学"]},{date:"6月10日",subjects:["历史","生物","地理"]}]},{name:"上海",mode:"3+3",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,note:"统考 6月7日-9日，外语听说测试在 6月9日",schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["外语（笔试）"]},{date:"6月9日",subjects:["外语听说测试"]}]},{name:"浙江",mode:"3+3",startDate:{month:6,day:7},endDate:{month:6,day:10},days:4,note:'含选考科目"技术"',schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["技术","外语（含听力）"]},{date:"6月9日",subjects:["物理","思想政治","化学"]},{date:"6月10日",subjects:["历史","生物","地理"]}]},{name:"山东",mode:"3+3",startDate:{month:6,day:7},endDate:{month:6,day:10},days:4,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["外语（含听力）"]},{date:"6月9日",subjects:["物理","思想政治","化学"]},{date:"6月10日",subjects:["历史","生物","地理"]}]},{name:"海南",mode:"3+3",startDate:{month:6,day:7},endDate:{month:6,day:10},days:4,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["外语（含听力）"]},{date:"6月9日",subjects:["物理","思想政治","化学"]},{date:"6月10日",subjects:["历史","生物","地理"]}]},{name:"河北",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文（9:00-11:30）","数学（15:00-17:00）"]},{date:"6月8日",subjects:["物理/历史（9:00-10:15）","外语（15:00-17:00）"]},{date:"6月9日",subjects:["化学（8:30-9:45）","地理（11:00-12:15）","思想政治（14:30-15:45）","生物（17:00-18:15）"]}]},{name:"山西",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"内蒙古",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:10},days:4,note:"蒙古语文加试在 6月10日",schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]},{date:"6月10日",subjects:["蒙古语文（9:00-11:00）"]}]},{name:"辽宁",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:10},days:4,note:"民族语文加试在 6月10日",schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]},{date:"6月10日",subjects:["民族语文"]}]},{name:"吉林",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"黑龙江",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"江苏",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"安徽",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"福建",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"江西",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"河南",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"湖北",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"湖南",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"广东",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"广西",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"重庆",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"四川",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:10},days:4,note:"藏语文/彝语文加试在 6月10日",schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]},{date:"6月10日",subjects:["藏语文/彝语文（9:00-11:00）"]}]},{name:"贵州",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"云南",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"陕西",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"甘肃",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"青海",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:10},days:4,note:"藏语文/蒙古语文加试在 6月10日",schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]},{date:"6月10日",subjects:["藏语文/蒙古语文（9:00-11:00）"]}]},{name:"宁夏",mode:"3+1+2",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,schedule:[{date:"6月7日",subjects:["语文","数学"]},{date:"6月8日",subjects:["物理/历史","外语"]},{date:"6月9日",subjects:["化学","地理","思想政治","生物"]}]},{name:"西藏",mode:"traditional",startDate:{month:6,day:7},endDate:{month:6,day:9},days:3,note:"少数民族考生 6月9日加试藏语文",schedule:[{date:"6月7日",subjects:["语文（9:00-11:30）","数学（15:00-17:00）"]},{date:"6月8日",subjects:["文综/理综（9:00-11:30）","外语（15:00-17:00）"]},{date:"6月9日",subjects:["藏语文（少数民族考生）"]}]},{name:"新疆",mode:"traditional",startDate:{month:6,day:7},endDate:{month:6,day:8},days:2,schedule:[{date:"6月7日",subjects:["语文（9:00-11:30）","数学（15:00-17:00）"]},{date:"6月8日",subjects:["文综/理综（9:00-11:30）","外语（15:00-17:00）"]}]}];
+var M={"3+3":'新高考「3+3」模式',"3+1+2":'新高考「3+1+2」模式',traditional:"传统文理分科模式"};
+function I(){var s=document.getElementById("province");P.forEach(function(p,i){var o=document.createElement("option");o.value=i;o.textContent=p.name;s.appendChild(o)})}
+function Y(){var s=document.getElementById("year"),y=(new Date).getFullYear();for(var i=y-2;i<=y+5;i++){var o=document.createElement("option");o.value=i;o.textContent=i+" 年";if(i===y)o.selected=true;s.appendChild(o)}s.value=y}
+function D(y,d){return new Date(y,d.month-1,d.day)}
+function T(){var n=new Date;return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+function B(a,b){return Math.round((b.getTime()-a.getTime())/86400000)}
+function C(p,y){var g=D(y,p.startDate),t=T(),d=B(t,g);return{days:d,gaokaoDate:g,isToday:d===0,isPast:d<0,isSoon:d>0&&d<=30}}
+function U(p,c){document.getElementById("placeholder").classList.add("hidden");document.getElementById("result").classList.remove("hidden");document.getElementById("detailArea").classList.remove("hidden");var n=document.getElementById("daysNumber"),l=document.getElementById("daysLabel"),e=document.getElementById("examInfo");n.className="days-number";l.textContent="天";if(c.isPast){var d=Math.abs(c.days);n.textContent=d;n.classList.add("passed");l.textContent="天前";e.textContent=p.name+" "+c.gaokaoDate.getFullYear()+" 年高考已结束"}else if(c.isToday){n.textContent="今天";n.style.fontSize="48px";l.textContent="高考进行中，加油！💪";e.textContent=p.name+" 高考今日开考"}else{n.textContent=c.days;if(c.isSoon)n.classList.add("soon");e.textContent=p.name+" "+c.gaokaoDate.getFullYear()+" 年高考"}V(p,c)}
+function V(p,c){var d=document.getElementById("detailCard"),m=M[p.mode]||p.mode,s=c.gaokaoDate.getFullYear()+"年"+p.startDate.month+"月"+p.startDate.day+"日",e=c.gaokaoDate.getFullYear()+"年"+p.endDate.month+"月"+p.endDate.day+"日",h="";h+='<div class="detail-row"><span class="label">高考模式</span><span class="value">'+m+"</span></div>";h+='<div class="detail-row"><span class="label">考试时间</span><span class="value highlight">'+s+" — "+e+"</span></div>";h+='<div class="detail-row"><span class="label">考试天数</span><span class="value">'+p.days+" 天</span></div>";if(p.note)h+='<div class="detail-row"><span class="label">备注</span><span class="value">'+p.note+"</span></div>";h+='<div class="exam-schedule"><h3>📝 科目安排</h3><table class="schedule-table"><thead><tr><th class="date-col">日期</th><th>考试科目</th></tr></thead><tbody>';p.schedule.forEach(function(a){h+="<tr><td class='date-col'>"+a.date+"</td><td>"+a.subjects.join("、")+"</td></tr>"});h+="</tbody></table></div>";d.innerHTML=h}
+function O(){var pi=document.getElementById("province").value,yv=document.getElementById("year").value;if(pi===""||yv==="")return;var p=P[parseInt(pi)],y=parseInt(yv),c=C(p,y);U(p,c)}
+function init(){I();Y();document.getElementById("province").addEventListener("change",O);document.getElementById("year").addEventListener("change",O);document.getElementById("province").value="0";O()}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>
