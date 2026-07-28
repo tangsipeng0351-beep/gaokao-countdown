@@ -510,8 +510,9 @@ function init() {
   document.getElementById('province').addEventListener('change', onSelectionChange);
   document.getElementById('year').addEventListener('change', onSelectionChange);
 
-  // 默认选中第一个省份并触发计算
-  document.getElementById('province').value = '0';
+  // 默认选中湖南和2027年
+  document.getElementById('province').value = '18';
+  document.getElementById('year').value = '2027';
   onSelectionChange();
 }
 
