@@ -1,61 +1,92 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>高考倒计时</title>
-    <link rel="stylesheet" href="src/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高考倒计时</title>
+<link rel="stylesheet" href="src/style.css">
 </head>
 <body>
-    <div class="container">
-        <!-- 头部 -->
-        <header class="header">
-            <h1 class="title">🎓 高考倒计时</h1>
-            <p class="subtitle">选择你的高考地区和年份，查看距离高考还有多少天</p>
-        </header>
 
-        <!-- 选择区域 -->
-        <div class="selector-area">
-            <div class="selector-group">
-                <label for="province" class="selector-label">📍 高考地区</label>
-                <select id="province" class="selector">
-                    <option value="">-- 请选择省份 --</option>
-                </select>
-            </div>
-            <div class="selector-group">
-                <label for="year" class="selector-label">📅 高考年份</label>
-                <select id="year" class="selector">
-                    <option value="">-- 请选择年份 --</option>
-                </select>
-            </div>
-        </div>
+<div class="bg-decor">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+</div>
 
-        <!-- 倒计时显示区域 -->
-        <div class="countdown-area" id="countdownArea">
-            <div class="countdown-placeholder" id="placeholder">
-                <div class="placeholder-icon">⏳</div>
-                <p>请选择地区和年份查看倒计时</p>
-            </div>
+<div class="container">
 
-            <div class="countdown-result hidden" id="result">
-                <div class="days-number" id="daysNumber">--</div>
-                <div class="days-label" id="daysLabel">天</div>
-                <div class="exam-info" id="examInfo"></div>
-            </div>
-        </div>
+  <header class="header">
+    <h1 class="title">高考倒计时</h1>
+    <p class="subtitle">选择你的高考地区和年份，查看距离高考还有多少天</p>
+  </header>
 
-        <!-- 考试日期信息 -->
-        <div class="detail-area hidden" id="detailArea">
-            <h2 class="detail-title">📋 考试安排</h2>
-            <div class="detail-card" id="detailCard"></div>
-        </div>
-
-        <!-- 底部 -->
-        <footer class="footer">
-            <p>高考日期数据来源于教育部统一安排，具体以当地教育考试院公告为准</p>
-        </footer>
+  <div class="selectors">
+    <div class="picker-wrap">
+      <label class="picker-label">📍 高考地区</label>
+      <div class="picker" id="picker-province">
+        <span class="picker-text" id="picker-province-text">湖南</span>
+        <svg class="picker-arrow" width="14" height="14" viewBox="0 0 14 14"><path d="M4 6l3 3 3-3" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        <div class="picker-dropdown" id="dropdown-province"></div>
+      </div>
+      <select id="province" class="native-select hidden"></select>
     </div>
 
-    <script src="src/main.js"></script>
+    <div class="picker-wrap">
+      <label class="picker-label">📅 高考年份</label>
+      <div class="picker" id="picker-year">
+        <span class="picker-text" id="picker-year-text">2027年</span>
+        <svg class="picker-arrow" width="14" height="14" viewBox="0 0 14 14"><path d="M4 6l3 3 3-3" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+        <div class="picker-dropdown" id="dropdown-year"></div>
+      </div>
+      <select id="year" class="native-select hidden"></select>
+    </div>
+  </div>
+
+  <!-- 倒计时区 -->
+  <div class="countdown-section" id="countdownSection">
+    <div class="countdown-empty" id="countdownEmpty">
+      <p>请选择地区和年份查看倒计时</p>
+    </div>
+    <div class="countdown-main hidden" id="countdownMain">
+      <p class="countdown-hint">距离高考还有</p>
+      <div class="time-grid">
+        <div class="time-block">
+          <span class="time-num" id="cd-days">313</span>
+          <span class="time-label">天</span>
+        </div>
+        <div class="time-block">
+          <span class="time-num" id="cd-hours">00</span>
+          <span class="time-label">时</span>
+        </div>
+        <div class="time-block">
+          <span class="time-num" id="cd-mins">00</span>
+          <span class="time-label">分</span>
+        </div>
+        <div class="time-block">
+          <span class="time-num" id="cd-secs">00</span>
+          <span class="time-label">秒</span>
+        </div>
+      </div>
+      <p class="countdown-meta" id="examInfo">湖南 2027年高考</p>
+    </div>
+  </div>
+
+  <!-- 励志句子 -->
+  <div class="quote-card" id="quoteCard">
+    <p class="quote-text" id="quoteText"></p>
+  </div>
+
+  <!-- 考试安排 -->
+  <div class="detail-card hidden" id="detailCard">
+    <h2 class="detail-title">📋 考试安排</h2>
+    <div class="detail-body" id="detailBody"></div>
+  </div>
+
+  <footer class="footer">
+    <p>高考日期数据来源于教育部统一安排，具体以当地教育考试院公告为准</p>
+  </footer>
+</div>
+
+<script src="src/main.js"></script>
 </body>
 </html>
