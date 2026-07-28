@@ -1,10 +1,10 @@
 /**
- * 高考倒计时 V2.0
- * 天/时/分/秒 实时倒计时 + 随机励志句子
+ * 高考倒计时 V3.0 — 深色沉浸式
+ * 天/时/分/秒 + 备考进度条 + 主题切换 + 励志句子
  */
 
 // ============================================================
-// 一、31 省份高考数据
+// 一、31 省份高考数据（不变）
 // ============================================================
 
 var PROVINCES = [
@@ -80,12 +80,39 @@ var QUOTES = [
   '哪有什么天赋异禀，不过是百炼成钢。'
 ];
 
-function randomQuote() {
-  return QUOTES[Math.floor(Math.random() * QUOTES.length)];
+function randomQuote() { return QUOTES[Math.floor(Math.random() * QUOTES.length)]; }
+
+// ============================================================
+// 三、主题切换
+// ============================================================
+
+function loadTheme() {
+  var saved = localStorage.getItem('gaokao-theme');
+  if (saved === 'light') {
+    document.documentElement.classList.add('light');
+    document.getElementById('themeToggle').textContent = '☀️';
+  } else {
+    document.documentElement.classList.remove('light');
+    document.getElementById('themeToggle').textContent = '🌙';
+  }
+}
+
+function toggleTheme() {
+  var html = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  if (html.classList.contains('light')) {
+    html.classList.remove('light');
+    btn.textContent = '🌙';
+    localStorage.setItem('gaokao-theme', 'dark');
+  } else {
+    html.classList.add('light');
+    btn.textContent = '☀️';
+    localStorage.setItem('gaokao-theme', 'light');
+  }
 }
 
 // ============================================================
-// 三、自定义下拉选择器
+// 四、自定义下拉选择器
 // ============================================================
 
 var currentProvinceIndex = 18; // 湖南
@@ -178,7 +205,7 @@ function closeAllPickers() {
 document.addEventListener('click', function() { closeAllPickers(); });
 
 // ============================================================
-// 四、秒级倒计时
+// 五、秒级倒计时
 // ============================================================
 
 function getGaokaoDate(year, startDate) {
@@ -221,44 +248,68 @@ function updateCountdownDisplay() {
 
   if (t.isPast) {
     elDays.textContent = t.days;
+    elDays.classList.add('passed');
     elHours.textContent = '--';
     elMins.textContent = '--';
     elSecs.textContent = '--';
-    document.getElementById('daysLabel').textContent = '天前';
     examInfo.textContent = province.name + ' ' + currentYear + ' 年高考已结束';
   } else if (t.isToday) {
     elDays.textContent = '今天';
-    elHours.textContent = '高考';
-    elMins.textContent = '加油';
-    elSecs.textContent = '💪';
+    elDays.classList.remove('passed');
+    elHours.textContent = '高';
+    elMins.textContent = '考';
+    elSecs.textContent = '!';
     examInfo.textContent = province.name + ' 高考今日开考';
   } else {
     elDays.textContent = t.days;
+    elDays.classList.remove('passed');
     elHours.textContent = pad(t.hours);
     elMins.textContent = pad(t.mins);
     elSecs.textContent = pad(t.secs);
     examInfo.textContent = province.name + ' ' + currentYear + ' 年高考';
   }
+
+  updateProgressBar(province);
 }
 
 // ============================================================
-// 五、UI 更新
+// 六、备考进度条
+// ============================================================
+
+function updateProgressBar(province) {
+  var section = document.getElementById('progressSection');
+  var fill = document.getElementById('progressFill');
+  var pct = document.getElementById('progressPct');
+  section.classList.remove('hidden');
+
+  var gkDate = getGaokaoDate(currentYear, province.startDate);
+  // 起点：高考前 365 天
+  var startDate = new Date(gkDate.getTime() - 365 * 86400000);
+  var now = new Date();
+
+  var total = gkDate.getTime() - startDate.getTime();
+  var elapsed = now.getTime() - startDate.getTime();
+
+  var percent = Math.round((elapsed / total) * 100);
+  if (percent < 0) percent = 0;
+  if (percent > 100) percent = 100;
+
+  fill.style.width = percent + '%';
+  pct.textContent = percent + '%';
+}
+
+// ============================================================
+// 七、UI 更新
 // ============================================================
 
 function onSelectionChange() {
   var province = PROVINCES[currentProvinceIndex];
 
-  // 显示倒计时
   document.getElementById('countdownEmpty').classList.add('hidden');
   document.getElementById('countdownMain').classList.remove('hidden');
-
-  // 更新励志句子
   document.getElementById('quoteText').textContent = randomQuote();
-
-  // 更新详情
   updateDetailCard(province);
 
-  // 启动秒级倒计时
   if (countdownTimer) clearInterval(countdownTimer);
   updateCountdownDisplay();
   countdownTimer = setInterval(updateCountdownDisplay, 1000);
@@ -294,13 +345,13 @@ function updateDetailCard(province) {
 }
 
 // ============================================================
-// 六、启动
+// 八、启动
 // ============================================================
 
 function init() {
-  // 先显示励志句子
+  loadTheme();
+  document.getElementById('themeToggle').addEventListener('click', toggleTheme);
   document.getElementById('quoteText').textContent = randomQuote();
-
   buildPicker('province');
   buildPicker('year');
   onSelectionChange();

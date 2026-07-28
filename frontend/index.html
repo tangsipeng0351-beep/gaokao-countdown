@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,18 +8,26 @@
 </head>
 <body>
 
-<div class="bg-decor">
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
+<!-- 星空山景背景层 -->
+<div class="sky">
+  <div class="stars"></div>
+  <div class="mountains"></div>
+  <div class="overlay"></div>
 </div>
 
+<!-- 主题切换 -->
+<button class="theme-toggle" id="themeToggle" title="切换浅色/深色模式">🌙</button>
+
+<!-- 主内容 -->
 <div class="container">
 
+  <!-- 标题 -->
   <header class="header">
     <h1 class="title">高考倒计时</h1>
     <p class="subtitle">选择你的高考地区和年份，查看距离高考还有多少天</p>
   </header>
 
+  <!-- 选择器 -->
   <div class="selectors">
     <div class="picker-wrap">
       <label class="picker-label">📍 高考地区</label>
@@ -49,25 +57,34 @@
     </div>
     <div class="countdown-main hidden" id="countdownMain">
       <p class="countdown-hint">距离高考还有</p>
-      <div class="time-grid">
-        <div class="time-block">
-          <span class="time-num" id="cd-days">313</span>
-          <span class="time-label">天</span>
-        </div>
-        <div class="time-block">
-          <span class="time-num" id="cd-hours">00</span>
-          <span class="time-label">时</span>
-        </div>
-        <div class="time-block">
-          <span class="time-num" id="cd-mins">00</span>
-          <span class="time-label">分</span>
-        </div>
-        <div class="time-block">
-          <span class="time-num" id="cd-secs">00</span>
-          <span class="time-label">秒</span>
-        </div>
+
+      <!-- 天 -->
+      <div class="cd-days-row">
+        <span class="cd-days-num" id="cd-days">313</span>
+        <span class="cd-days-unit">天</span>
       </div>
+
+      <!-- 时分秒 -->
+      <div class="cd-hms-row">
+        <span class="cd-hms-item"><span id="cd-hours">00</span> 时</span>
+        <span class="cd-hms-sep">·</span>
+        <span class="cd-hms-item"><span id="cd-mins">00</span> 分</span>
+        <span class="cd-hms-sep">·</span>
+        <span class="cd-hms-item"><span id="cd-secs">00</span> 秒</span>
+      </div>
+
       <p class="countdown-meta" id="examInfo">湖南 2027年高考</p>
+    </div>
+  </div>
+
+  <!-- 进度条 -->
+  <div class="progress-section hidden" id="progressSection">
+    <div class="progress-header">
+      <span class="progress-label">备考进度</span>
+      <span class="progress-pct" id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
     </div>
   </div>
 
